@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EMS — Payroll</title>
+  <script src="js/auth.js"></script>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-brand"><span>📊</span> EMS</div>
+    <nav class="sidebar-nav">
+      <div class="nav-item" onclick="location.href='dashboard.html'"><span class="icon">🏠</span> Dashboard</div>
+      <div class="nav-item" onclick="location.href='employee.html'"><span class="icon">👥</span> Employees</div>
+      <div class="nav-item" onclick="location.href='department.html'"><span class="icon">🏢</span> Departments</div>
+      <div class="nav-item active" onclick="location.href='payroll.html'"><span class="icon">💰</span> Payroll</div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-email" id="userEmail"></div>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1>Payroll Management</h1>
+      <p>Add, update payroll records. Net salary is calculated automatically.</p>
+    </div>
+
+    <div id="alertBox" class="alert" style="display:none"></div>
+
+    <div class="card">
+      <div class="toolbar">
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" id="searchInput" placeholder="Search by employee name…" oninput="handleSearch()"/>
+        </div>
+        <button class="btn btn-primary" onclick="openAddModal()">➕ Add Payroll</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Employee</th><th>Month</th>
+              <th>Basic (₹)</th><th>Bonus (₹)</th><th>Deductions (₹)</th>
+              <th>Net Salary (₹)</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="payTable"><tr><td colspan="8" style="text-align:center;padding:30px;color:#64748b">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Modal -->
+<div class="modal-backdrop" id="modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">Add Payroll</h3>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="payId"/>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Employee *</label>
+          <select class="form-control" id="payEmployee"><option value="">-- Select --</option></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Month *</label>
+          <input class="form-control" type="text" id="payMonth" placeholder="April-2025"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Basic Salary (₹) *</label>
+          <input class="form-control" type="number" id="payBasic" placeholder="75000" oninput="calcNet()"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Bonus (₹)</label>
+          <input class="form-control" type="number" id="payBonus" value="0" oninput="calcNet()"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Deductions (₹)</label>
+          <input class="form-control" type="number" id="payDeductions" value="0" oninput="calcNet()"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Net Salary (₹)</label>
+          <input class="form-control" type="text" id="payNet" readonly style="background:#f1f5f9;font-weight:700"/>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="savePayroll()">Save Payroll</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/payroll.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EMS — Dashboard</title>
+  <script src="js/auth.js"></script>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<div class="app-layout">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-brand"><span>📊</span> EMS</div>
+    <nav class="sidebar-nav">
+      <div class="nav-item active" onclick="location.href='dashboard.html'"><span class="icon">🏠</span> Dashboard</div>
+      <div class="nav-item" onclick="location.href='employee.html'"><span class="icon">👥</span> Employees</div>
+      <div class="nav-item" onclick="location.href='department.html'"><span class="icon">🏢</span> Departments</div>
+      <div class="nav-item" onclick="location.href='payroll.html'"><span class="icon">💰</span> Payroll</div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-email" id="userEmail">Loading...</div>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+    <div class="page-header">
+      <h1>Dashboard</h1>
+      <p>Welcome back! Here's your overview.</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon blue">👥</div>
+        <div><div class="stat-value" id="empCount">—</div><div class="stat-label">Total Employees</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green">🏢</div>
+        <div><div class="stat-value" id="deptCount">—</div><div class="stat-label">Departments</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon amber">💰</div>
+        <div><div class="stat-value" id="payrollTotal">—</div><div class="stat-label">Monthly Payroll</div></div>
+      </div>
+    </div>
+
+    <!-- Quick actions -->
+    <div class="card">
+      <div class="card-header"><h2>Quick Actions</h2></div>
+      <div class="card-body" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+        <button class="btn btn-primary" onclick="location.href='employee.html'">➕ Add Employee</button>
+        <button class="btn btn-success" onclick="location.href='department.html'">🏢 Manage Departments</button>
+        <button class="btn btn-warning" onclick="location.href='payroll.html'">💰 Manage Payroll</button>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
